@@ -14,7 +14,7 @@ async function getPrivateKey() {
     }
 
     // Normalise: Render sometimes adds escaped newlines — fix them
-    const normalised = pem.replace(/\\n/g, '\n').trim();
+    const normalised = pem.replace(/\\n/g, '\n').replace(/\r/g, '').trim();
 
     // Validate it looks like a PEM before handing to jose
     if (!normalised.includes('-----BEGIN') || !normalised.includes('-----END')) {
